@@ -1,121 +1,111 @@
 # 🔮 Neural Alchemy
 
-**Neural Alchemy** is a high-performance, local-first observability and control platform designed for real-time interaction with Large Language Models (LLMs). It provides deep insights into the neural processes of models like GPT-2 and TinyLlama, allowing researchers and developers to visualize and intervene in the inference cycle.
+> **Observe, Control, and Understand LLMs in Real-Time.**
+
+**Neural Alchemy** is a high-performance observability suite for Large Language Models (LLMs). It provides a "glass-box" view into the internal decision-making processes of models like GPT-2 and TinyLlama, combining deep neural metrics with real-time causal control.
 
 ---
 
-## 🏗️ System Architecture
+## 🏗️ How it Works
 
-The platform follows a decoupled architecture, ensuring minimal latency overhead during real-time telemetry streaming.
+The system bridges the gap between raw Python model inference and a responsive React UI using a high-speed telemetry bridge.
 
 ```mermaid
 graph TD
-    subgraph "Frontend Layer (React + Vite)"
-        A[Dashboard UI] -->|WebSocket| B[Telemetry Context]
-        B -->|Action Streams| C[Visualization Components]
-    end
-
-    subgraph "Telemetry Layer (FastAPI)"
-        D[WebSocket Server] -->|Pydantic Schemas| E[Control Bus]
-        E <-->|Async Hooks| D
-    end
-
-    subgraph "Inference Layer (PyTorch)"
-        F[LLM Runtime] -->|Activation Hooks| G[Telemetry Provider]
-        G -->|Real-time Metrics| E
-        E -->|Causal Interventions| F
-    end
-
-    B <--> D
+    User["👤 User Prompt"] --> UI["💻 React Dashboard"]
+    UI -->|Socket Control| Server["⚡ FastAPI Telemetry Server"]
+    Server -->|Activation Hooks| LLM["🧠 LLM Runtime (PyTorch)"]
+    LLM -->|Real-time Metrics| Server
+    Server -->|Streaming Data| UI
 ```
 
 ---
 
-## 🚀 Core Features
+## 🌟 Core Pillars
 
--   **Real-time Streaming**: Instant visualization of token generation and confidence scores.
--   **Neural Observability**: Monitor layer-wise activation intensity, entropy, and surprisal.
--   **Causal Intervention**: Live activation steering through mid-layer "nudging" to influence model output.
--   **Memory & Latency Tracking**: Integrated system resource monitoring (CPU/RAM) and per-token generation latency.
--   **Cyberpunk Aesthetics**: A premium, high-contrast dark theme optimized for sustained analytical focus.
+### 1. High-Density Observability
+Get a high-fidelity view of what’s happening inside the model. Instead of just seeing text output, you monitor the "heartbeat" of every token:
+- **Entropy & Surprisal**: Measure model uncertainty and prediction "shocks" in real-time.
+- **Activation Intensity**: Track how strongly different layers of the bridge (Llama/GPT) are firing.
+
+### 2. Causal Intervention (Steering)
+Most LLM tools are read-only. **Neural Alchemy** is interactive:
+- **Layer Nudging**: Manually amplify or dampen activations in specific layers to "steer" the model towards different styles or topics without changing the prompt.
+- **Why it matters**: This allows researchers to understand which layers control specific behaviors (like sentiment, logic, or tone).
+
+### 3. Latency & Resource Profiling
+Production-grade monitoring for hardware efficiency:
+- **Per-Token Latency**: Precise measurement of the time taken for each individual token.
+- **System Telemetry**: Native CPU and RAM tracking built directly into the dashboard.
 
 ---
 
-## 📸 Platform Walkthrough
+## 📸 visual Tour
 
-### 1. Mission Control & Output Stream
-The central hub for initiating inference. Monitor the "Neural Output Stream" as it generates text in real-time, alongside key high-level metrics like **Entropy** (uncertainty) and **Stability**.
+### 🏁 Mission Control & Streaming
+*Monitor the model as it thinks.*
 
 ![Mission Control Dashboard](file:///home/ghost/Nueral-alchemy/assets/1.jpg)
-> **Output Stream**: View the raw token generation with highlighted confidence levels.
-> **Predictive Alternatives**: See the top-K probability distribution for the next predicted token.
 
-### 2. Causal Intervention & Thought Trajectory
-Take direct control of the model's internal state. The **Causal Intervention** panel allows you to amplify or dampen specific layer activations during generation.
+> [!NOTE]
+> **Key Features Shown**:
+> - **Entropy**: Visualizes the model's confidence level for the current word.
+> - **Predictive Alternatives**: See the "runners-up" tokens that the model almost chose.
+
+---
+
+### 🕹️ Causal Steering & trajectory
+*Manipulate the model's internal hidden states.*
 
 ![Causal Intervention](file:///home/ghost/Nueral-alchemy/assets/2.jpg)
-> **Thought Trajectory**: A line chart visualizing the evolution of hidden state intensity across model layers.
-> **Token Probability Matrix**: A step-by-step history of chosen tokens versus their top alternatives.
 
-### 3. Performance Metrics & Attention Field Map
-Detailed analytical view for performance profiling and attention mechanism breakdown.
+> [!TIP]
+> **What to look for**:
+> - **Layer Nudge**: Use these sliders to inject bias into mid-layer activations.
+> - **Thought Trajectory**: The purple line shows the "evolution" of a token through the model's layers.
+
+---
+
+### 🔥 Attention & Performance
+*Visualizing the focus and efficiency of the neural network.*
 
 ![Attention Map & Performance](file:///home/ghost/Nueral-alchemy/assets/3.jpg)
-> **Performance Metrics**: Track the minimum, maximum, and average latency (ms) for each token produced.
-> **Attention Heatmap**: A visual field map showing where the model is focusing its attention across different layers and heads.
+
+> [!IMPORTANT]
+> **Insights from this view**:
+> - **Attention Heatmap**: Shows exactly which previous words the model is focusing on to generate the next one.
+> - **Performance Cluster**: Real-time stats on whether your hardware is keeping up with the inference speed.
 
 ---
 
-## 🛠️ Installation & Setup
+## 🚀 Quick Start
 
-### Prerequisites
-- Python 3.9+
-- Node.js 18+
-- PyTorch (compatible with your hardware: CPU/CUDA)
+### 1. Backend (Python)
+```bash
+cd backend
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+python server.py
+```
 
-### Backend Setup
-1.  Navigate to the backend directory:
-    ```bash
-    cd backend
-    ```
-2.  Create and activate a virtual environment:
-    ```bash
-    python -m venv venv
-    source venv/bin/activate  # On Windows: venv\Scripts\activate
-    ```
-3.  Install dependencies:
-    ```bash
-    pip install -r requirements.txt
-    ```
-4.  Launch the telemetry server:
-    ```bash
-    python server.py
-    ```
-
-### Frontend Setup
-1.  Navigate to the frontend directory:
-    ```bash
-    cd frontend
-    ```
-2.  Install packages:
-    ```bash
-    npm install
-    ```
-3.  Start the development server:
-    ```bash
-    npm run dev
-    ```
+### 2. Frontend (React)
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
 ---
 
-## 🧪 Tech Stack
+## 🛠️ Tech Stack
 
--   **Backend**: FastAPI, PyTorch, HuggingFace Transformers, psutil.
--   **Frontend**: React, TypeScript, Vite, TailwindCSS, Recharts, Lucide Icons.
--   **Protocols**: WebSockets for low-latency full-duplex communication.
+| Layer | Technologies |
+| :--- | :--- |
+| **Inference** | PyTorch, HuggingFace Transformers |
+| **Telemetry** | FastAPI, WebSockets, Python-Psutil |
+| **Visualization** | React, TypeScript, TailwindCSS, Recharts |
 
 ---
 
 ## 📄 License
-
 MIT © 2026 Neural Alchemy
