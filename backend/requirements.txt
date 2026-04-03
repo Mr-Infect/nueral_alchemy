@@ -1,0 +1,16 @@
+# Core Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+websockets==12.0
+
+# ML & Inference
+torch==2.2.0
+transformers==4.37.2
+accelerate==0.26.1
+
+# System Monitoring
+psutil==5.9.8
+
+# Utilities
+pydantic==2.6.0
+python-multipart==0.0.9
